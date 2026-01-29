@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: logiflow-integrator
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/logiflow_db
+    username: logiflow_user
+    password: password123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+camel:
+  springboot:
+    name: LogiFlowRouter
+    main-run-controller: true
+
+  threadpool:
+    pool-size: 5
+    max-pool-size: 10
+
+app:
+  kafka:
+    broker-url: localhost:9092
+    topic-in: mobile-orders
+    topic-out: international-orders
+    consumer-group: logiflow-group
+  legacy:
+    file-input-path: data/inbox
